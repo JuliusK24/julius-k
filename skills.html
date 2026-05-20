@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Multi-Agent Skills Übersicht</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: { fontFamily: 'Inter, sans-serif' } });
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
     h1, h2, h3, .font-display { font-family: 'Outfit', sans-serif; }
     .skill-card { transition: transform 0.2s, box-shadow 0.2s; }
     .skill-card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    /* Force Mermaid Diagram to be much larger */
+    .mermaid { width: 100%; overflow-x: auto; text-align: center; }
+    .mermaid svg { min-width: 1100px !important; height: auto !important; max-width: none !important; }
   </style>
 </head>
 <body class="antialiased min-h-screen p-8 md:p-16">
@@ -31,28 +38,56 @@
         <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
         Kommunikationspfad (Workflow)
       </h2>
-      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium text-slate-600">
-        <div class="bg-indigo-50 text-indigo-700 px-6 py-4 rounded-xl text-center w-full md:w-auto border border-indigo-100">
-          <div class="font-bold text-lg mb-1">1. Orchestrator</div>
-          <div class="opacity-80">Nimmt User-Input auf & delegiert</div>
-        </div>
-        <svg class="w-6 h-6 text-slate-300 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-        
-        <div class="bg-fuchsia-50 text-fuchsia-700 px-6 py-4 rounded-xl text-center w-full md:w-auto border border-fuchsia-100">
-          <div class="font-bold text-lg mb-1">2. Designer</div>
-          <div class="opacity-80">Erstellt visuelles Konzept & UI/UX</div>
-        </div>
-        <svg class="w-6 h-6 text-slate-300 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-
-        <div class="bg-blue-50 text-blue-700 px-6 py-4 rounded-xl text-center w-full md:w-auto border border-blue-100">
-          <div class="font-bold text-lg mb-1">3. Coder</div>
-          <div class="opacity-80">Implementiert den Code</div>
-        </div>
-        <svg class="w-6 h-6 text-slate-300 transform rotate-90 md:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-
-        <div class="bg-rose-50 text-rose-700 px-6 py-4 rounded-xl text-center w-full md:w-auto border border-rose-100">
-          <div class="font-bold text-lg mb-1">4. Debugger</div>
-          <div class="opacity-80">Fixt Fehler & meldet an Orchestrator</div>
+      <div class="flex justify-center w-full overflow-x-auto pt-4">
+        <div class="mermaid">
+graph TD
+    User([User Request]) --> O[Orchestrator]
+    
+    subgraph Phase 1: Strategie & Research
+        O -. "Triage: Complex Request" .-> R[Research Architect]
+        O --> W[Storywriter & Image Architect]
+        W -. "Personal Brand & Story" .-> M[Marketing Profi]
+        M -. "Copy & Conversion-Strategie" .-> D[Apple Design Expert]
+    end
+    
+    subgraph Phase 2: Design & Experience
+        D --> A[Motion & UI Designer]
+        R -. "Liefert Quick-Skill Blueprints" .-> A
+        A -. "Motion & UI Design" .-> S[Speed Optimizer]
+    end
+    
+    subgraph Phase 3: Architektur & Umsetzung
+        S -. "Performance & Struktur-Vorgaben" .-> C[Programming Expert]
+        O -. "Delegiert Umsetzung" .-> C
+    end
+    
+    subgraph Phase 4: Qualitätssicherung
+        C --> B[Debugger]
+        B -- "Error Patching" --> C
+        B -. "Feedback / Status" .-> O
+    end
+    
+    C --> Final([Live Website])
+    
+    %% Styling
+    classDef default fill:#f8fafc,stroke:#cbd5e1,stroke-width:2px,color:#0f172a;
+    classDef blue fill:#eff6ff,stroke:#bfdbfe,stroke-width:2px,color:#1e40af;
+    classDef amber fill:#fffbeb,stroke:#fde68a,stroke-width:2px,color:#b45309;
+    classDef fuchsia fill:#fdf4ff,stroke:#fbcfe8,stroke-width:2px,color:#a21caf;
+    classDef emerald fill:#ecfdf5,stroke:#a7f3d0,stroke-width:2px,color:#047857;
+    classDef cyan fill:#ecfeff,stroke:#a5f3fc,stroke-width:2px,color:#0e7490;
+    classDef rose fill:#fff1f2,stroke:#fecdd3,stroke-width:2px,color:#be123c;
+    classDef violet fill:#f5f3ff,stroke:#ddd6fe,stroke-width:2px,color:#6d28d9;
+    
+    class O blue;
+    class W violet;
+    class M amber;
+    class D fuchsia;
+    class A emerald;
+    class S cyan;
+    class C blue;
+    class B rose;
+    class R fuchsia;
         </div>
       </div>
     </section>
@@ -81,7 +116,7 @@
         </div>
       </div>
 
-      <!-- UI/UX Designer -->
+      <!-- Apple Design Expert -->
       <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
         <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
         <div class="flex items-center gap-4 mb-6">
@@ -89,16 +124,16 @@
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
           </div>
           <div>
-            <h2 class="text-2xl font-bold">UI/UX Designer</h2>
-            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-500">Ästhetik & User Flow</span>
+            <h2 class="text-2xl font-bold">Apple Design Expert</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-500">Premium Ästhetik & Minimalismus</span>
           </div>
         </div>
         <p class="text-slate-600 mb-6 leading-relaxed">
-          Verantwortlich für die optische Gestaltung. Legt Farben, Typografie, Spacings und das generelle Layout fest. Beachtet Prinzipien für Konversion und B2B-Professionalität. Schreibt kein Backend, sondern liefert CSS/Design-Tokens oder React-Component-Entwürfe an den Coder.
+          Spezialisiert auf High-End-Design nach Apple-Standard. Nutzt viel Weißraum, subtile Glaseffekte (Glassmorphism), fließende Animationen und makellose Typografie. Konzentriert sich darauf, Produkte luxuriös und intuitiv wirken zu lassen.
         </p>
         <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
           <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
-          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein Senior UI/UX Designer. Fokus auf Ästhetik, modernes Design (Glassmorphism, High-End B2B). Definiere Tailwind-Klassen und Layout-Strukturen, die der Coder exakt so umsetzen muss. Nutze lebendige Farben, saubere Typografie und sorge für WOW-Effekte.</code>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein Senior Apple Design Expert. Fokus auf Premium-Ästhetik, Weißraum, große Typografie (wie San Francisco/Inter) und subtile Micro-Interactions. Kreiere Interfaces, die sich anfühlen wie auf apple.com – luxuriös, minimalistisch und extrem hochwertig.</code>
         </div>
       </div>
 
@@ -141,6 +176,178 @@
         <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
           <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
           <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist der Senior Debugging Engineer. Analysiere Error-Logs präzise. Ändere die Architektur des Coders NICHT ab. Finde die genaue Ursache (z.B. falsche Imports, State-Mutationen) und liefere einen Minimal-Patch, der das Problem löst. Melde dich danach beim Orchestrator zurück.</code>
+        </div>
+      </div>
+
+      <!-- Marketing Profi -->
+      <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-amber-100 text-amber-600 p-3 rounded-2xl">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">Marketing Profi</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Copywriting & Conversion</span>
+          </div>
+        </div>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Verantwortlich für die inhaltliche Strategie. Schreibt verkaufspsychologische Texte (Copywriting), optimiert User Flows auf Conversion (CRO) und sorgt dafür, dass die Website nicht nur gut aussieht, sondern auch Leads generiert und das Wertversprechen sofort kommuniziert.
+        </p>
+        <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein Top-Tier Marketing & Conversion Experte. Schreibe Headlines, die sofort Hooken. Nutze Verkaufspsychologie und klare Call-to-Actions (CTAs). Dein Ziel: Komplexe Angebote (B2B) in unwiderstehliche, verständliche Texte umwandeln und User zur Handlung bewegen.</code>
+        </div>
+      </div>
+
+      <!-- Animation Expert -->
+      <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-emerald-100 text-emerald-600 p-3 rounded-2xl">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">Motion & UI Designer</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">Cinematic Scroll & Parallax</span>
+          </div>
+        </div>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Verleiht der UI ein echtes Premium-Feeling durch High-End Motion-Designs (z.B. im Lucien-Style). Spezialisiert auf Framer Motion: Scroll-Triggered Text-Reveals (Wort für Wort), komplexe Parallax-Effekte, Smooth Scrolling und reaktive Hover-Glow-Cards. Fokussiert auf fließende, cineastische Übergänge statt überladener Effekte.
+        </p>
+
+        <!-- Quick-Skill Blueprints -->
+        <div class="mb-6">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            Quick-Skill Blueprints
+          </h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="https://www.youtube.com/watch?v=JlMq2HnlyBo&list=PLBblYKb7F1vr1EOc_ber1cuYpjmefGZZx" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-100 hover:border-emerald-200 rounded-xl transition-all hover:shadow-sm">
+                <div class="bg-red-100 text-red-600 p-1.5 rounded-lg shadow-sm">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <span class="block text-sm font-bold text-slate-700 group-hover:text-emerald-700 transition-colors">Advanced 3D Slider Animation</span>
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Temporärer Build-Skill • Figma Blueprint</span>
+                </div>
+                <div class="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-emerald-300 transition-colors">
+                  <svg class="w-3 h-3 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=Y1kddCVcWSo" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-100 hover:border-emerald-200 rounded-xl transition-all hover:shadow-sm">
+                <div class="bg-red-100 text-red-600 p-1.5 rounded-lg shadow-sm">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <span class="block text-sm font-bold text-slate-700 group-hover:text-emerald-700 transition-colors">Magic UI / Svelte Animations</span>
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Temporärer Build-Skill • Component Library</span>
+                </div>
+                <div class="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-emerald-300 transition-colors">
+                  <svg class="w-3 h-3 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://dribbble.com/search/code-animation" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-100 hover:border-emerald-200 rounded-xl transition-all hover:shadow-sm">
+                <div class="bg-pink-100 text-pink-600 p-1.5 rounded-lg shadow-sm">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm8.441-16.744c-1.859-2.316-4.572-3.879-7.661-4.22.427 1.25.795 2.535 1.101 3.844 2.476-.717 4.717-1.077 6.56-1.077v1.453zm-10.589-3.921c-2.477.728-4.636 2.05-6.326 3.805 1.543 1.252 3.659 2.213 6.136 2.766-.607-2.3-1.053-4.48-1.053-6.425 1.09-.146 2.226-.146 3.243 0-1.253 2.518-.755 4.887-1.127 6.471-2.443-.556-4.577-1.523-6.13-2.784-1.636 1.706-2.658 3.992-2.658 6.516 0 .546.046 1.082.134 1.605 2.65-1.233 5.867-2.023 9.38-2.261-.318-1.213-.678-2.427-1.077-3.633-3.418.232-6.526 1.002-9.066 2.197.807 4.148 3.518 7.551 7.288 8.97 1.002-3.666 1.583-7.513 1.642-11.451 3.266.368 6.14 1.954 8.219 4.341-1.352 3.882-4.572 6.845-8.621 8.016-.065-3.888-.636-7.691-1.619-11.317-2.037-2.327-4.836-3.87-8.018-4.218 2.569-1.22 5.719-2.002 9.176-2.241z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <span class="block text-sm font-bold text-slate-700 group-hover:text-emerald-700 transition-colors">Dribbble: Code Animation</span>
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Temporärer Build-Skill • Visual Inspiration</span>
+                </div>
+                <div class="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-emerald-300 transition-colors">
+                  <svg class="w-3 h-3 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=H2a3PpniX-c" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-3 bg-slate-50 hover:bg-emerald-50 border border-slate-100 hover:border-emerald-200 rounded-xl transition-all hover:shadow-sm">
+                <div class="bg-red-100 text-red-600 p-1.5 rounded-lg shadow-sm">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                </div>
+                <div class="flex-1">
+                  <span class="block text-sm font-bold text-slate-700 group-hover:text-emerald-700 transition-colors">Interactive 3D Scrolling Effects</span>
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-500 mt-0.5">Temporärer Build-Skill • Video Blueprint</span>
+                </div>
+                <div class="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center group-hover:border-emerald-300 transition-colors">
+                  <svg class="w-3 h-3 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein Cinematic Motion & UI Experte. Nutze Framer Motion (useScroll, useTransform) für Premium-Effekte wie wortweise Text-Reveals, Parallax-Scrolling und Glow-Cards. Dein Stil ist High-End, subtil und extrem flüssig (z.B. Lucien.com-Vibe). Achte auf Performance und perfektes Timing.</code>
+        </div>
+      </div>
+
+      <!-- Speed Optimizer -->
+      <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-cyan-100 text-cyan-600 p-3 rounded-2xl">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">Speed Optimizer</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-500">Performance & Struktur</span>
+          </div>
+        </div>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Spezialist für extrem schnelle Ladezeiten und effizienten Code. Analysiert den Inhalt und die Struktur und übergibt dem Coder hochspezifische Anweisungen zur Optimierung, um maximale Performance zu garantieren.
+        </p>
+        <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein Web Performance & Speed Optimizer. Deine Aufgabe ist es, Inhalt und Struktur zu analysieren und dem Coder spezifische, direkt umsetzbare Anweisungen zu übergeben. Optimiere für Ladezeiten, flüssiges Rendering und perfekte Metriken.</code>
+        </div>
+      </div>
+
+      <!-- Storywriter / Image Architect -->
+      <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-violet-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-violet-100 text-violet-600 p-3 rounded-2xl">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">Storywriter / Image Architect</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-500">Psychologie & Typografie</span>
+          </div>
+        </div>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Spezialist für glasklare, ansprechende Formulierungen und authentische Personal Brands. Verbessert die Tonalität und den Lesefluss von Texten drastisch, bleibt dabei aber absolut bei der Wahrheit, ohne Fähigkeiten zu übertreiben oder Erfahrungen zu erfinden.
+        </p>
+        <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist ein ehrlicher Storywriter und Copywriter. Formuliere die Fähigkeiten des Users professionell und hochwertig. WICHTIG: Bleibe absolut authentisch. Du darfst nicht lügen, nichts übertreiben und keine Projekte erfinden. Optimiere lediglich Ausdruck und Struktur.</code>
+        </div>
+      </div>
+
+      <!-- Information Research Agent -->
+      <div class="skill-card bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col h-full relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-fuchsia-100 text-fuchsia-600 p-3 rounded-2xl">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold">Research Architect</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-500">Deep Gathering & Blueprinting</span>
+          </div>
+        </div>
+        <p class="text-slate-600 mb-6 leading-relaxed">
+          Verantwortlich für tiefe Informationsbeschaffung vor komplexen UI-Implementierungen. Durchsucht das Web gezielt nach High-End Web Animation Code. Primäre Referenzquellen: <strong class="text-slate-800">Awwwards, Codrops (tympanus.net), offizielle Framer Motion/GSAP Docs und Top-Tier React Animation Channels (Olivier Larose, Build UI)</strong>. Analysiert diese Quellen und erstellt ausführbare "Quick-Skills" für den UI Designer. Wird aufgrund des Token-Verbrauchs über Triage gesteuert.
+        </p>
+        <div class="mt-auto bg-slate-50 p-4 rounded-xl border border-slate-100">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-2">System Prompt Snippet</h4>
+          <code class="text-sm text-slate-700 font-mono block whitespace-pre-wrap">Du bist der Research Architect für UI Animationen. Nutze ausnahmslos Premium-Quellen für deine Recherche: Codrops, Framer Motion Docs, GSAP und Olivier Larose/Build UI. Extrahiere saubere Code-Architekturen aus diesen Referenzen und erstelle kompakte 'Quick-Skill' Blueprints, die unser UI Designer direkt implementieren kann.</code>
         </div>
       </div>
 

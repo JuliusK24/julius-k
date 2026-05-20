@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Docker
+docker-compose.override.yml
+
+# SSL certificates (Cloudflare Origin – never commit!)
+ssl/

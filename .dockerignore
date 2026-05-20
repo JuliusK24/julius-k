@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt inside container)
+dist/
+build/
+
+# Version control
+.git/
+.gitignore
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Environment files (secrets injected via build args / env vars)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Documentation & dev files
+README.md
+AGENTS.md
+decision-matrix.md
+fix.cjs
+
+# Portrait source images (not part of the app)
+Fotorealistisches*.jpeg
+
+# Gemini / AI config
+.gemini/

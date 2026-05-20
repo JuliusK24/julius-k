@@ -1,0 +1,29 @@
+# ============================================================
+# Julius Kampmann Portfolio – Docker Compose (Option A)
+# ============================================================
+#
+# Usage:
+#   docker compose up -d          → Start in background
+#   docker compose up --build     → Rebuild & start
+#   docker compose down           → Stop & remove
+#   docker compose logs -f        → Tail logs
+# ============================================================
+
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    container_name: julius-portfolio
+    # Bind only to localhost (127.0.0.1) on port 8080 to prevent direct public access
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
